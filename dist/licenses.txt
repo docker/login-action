@@ -2393,11 +2393,12 @@ SOFTWARE.
 
 -----------
 
-The following npm package may be included in this product:
+The following npm packages may be included in this product:
 
  - js-yaml@5.5.0
+ - js-yaml@5.5.1
 
-This package contains the following license:
+These packages each contain the following license:
 
 (The MIT License)
 
