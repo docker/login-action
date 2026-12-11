@@ -21,7 +21,7 @@ on:
 
 jobs:
   stop-docker:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -39,7 +39,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
   logout:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -60,7 +60,7 @@ jobs:
           logout: ${{ matrix.logout }}
 
   push-ghcr:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       packages: write
@@ -86,7 +86,7 @@ jobs:
           EOF
 
   dind:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     needs:
       - push-ghcr
     permissions:
@@ -117,7 +117,7 @@ jobs:
           docker pull "${GHCR_TEST_IMAGE}"
 
   acr:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -136,8 +136,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
-          - windows-latest
+          - ubuntu-26.04 # renovate: runner
+          - windows-2025 # renovate: runner
     steps:
       -
         name: Checkout
@@ -158,8 +158,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
-          - windows-latest
+          - ubuntu-26.04 # renovate: runner
+          - windows-2025 # renovate: runner
     steps:
       -
         name: Checkout
@@ -176,7 +176,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -199,8 +199,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
-          - windows-latest
+          - ubuntu-26.04 # renovate: runner
+          - windows-2025 # renovate: runner
     steps:
       -
         name: Checkout
@@ -219,8 +219,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
-          - windows-latest
+          - ubuntu-26.04 # renovate: runner
+          - windows-2025 # renovate: runner
     steps:
       -
         name: Checkout
@@ -247,8 +247,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
-          - windows-latest
+          - ubuntu-26.04 # renovate: runner
+          - windows-2025 # renovate: runner
     steps:
       -
         name: Checkout
@@ -271,15 +271,15 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
-          - windows-latest
+          - ubuntu-26.04 # renovate: runner
+          - windows-2025 # renovate: runner
     steps:
       -
         name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       -
         name: Login to Public ECR
-        continue-on-error: ${{ matrix.os == 'windows-latest' }}
+        continue-on-error: ${{ runner.os == 'Windows' }}
         uses: ./
         with:
           registry: public.ecr.aws
@@ -294,8 +294,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
-          - windows-latest
+          - ubuntu-26.04 # renovate: runner
+          - windows-2025 # renovate: runner
     steps:
       -
         name: Checkout
@@ -309,7 +309,7 @@ jobs:
           aws-region: us-east-1
       -
         name: Login to Public ECR
-        continue-on-error: ${{ matrix.os == 'windows-latest' }}
+        continue-on-error: ${{ runner.os == 'Windows' }}
         uses: ./
         with:
           registry: public.ecr.aws
@@ -323,8 +323,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
-          - windows-latest
+          - ubuntu-26.04 # renovate: runner
+          - windows-2025 # renovate: runner
     steps:
       -
         name: Checkout
@@ -337,7 +337,7 @@ jobs:
           aws-region: us-east-1
       -
         name: Login to Public ECR
-        continue-on-error: ${{ matrix.os == 'windows-latest' }}
+        continue-on-error: ${{ runner.os == 'Windows' }}
         uses: ./
         with:
           registry: public.ecr.aws
@@ -348,8 +348,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
-          - windows-latest
+          - ubuntu-26.04 # renovate: runner
+          - windows-2025 # renovate: runner
     steps:
       -
         name: Checkout
@@ -368,8 +368,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
-          - windows-latest
+          - ubuntu-26.04 # renovate: runner
+          - windows-2025 # renovate: runner
     steps:
       -
         name: Checkout
@@ -388,8 +388,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
-          - windows-latest
+          - ubuntu-26.04 # renovate: runner
+          - windows-2025 # renovate: runner
     steps:
       -
         name: Checkout
@@ -408,8 +408,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
-          - windows-latest
+          - ubuntu-26.04 # renovate: runner
+          - windows-2025 # renovate: runner
     steps:
       -
         name: Checkout
@@ -423,7 +423,7 @@ jobs:
           password: ${{ secrets.GCR_JSON_KEY }}
 
   registry-auth:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -446,7 +446,7 @@ jobs:
               password: ${{ secrets.GITLAB_TOKEN }}
 
   registry-auth-dup:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -467,7 +467,7 @@ jobs:
               password: ${{ secrets.GITHUB_TOKEN }}
 
   registry-auth-exclusive:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -498,8 +498,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
-          - windows-latest
+          - ubuntu-26.04 # renovate: runner
+          - windows-2025 # renovate: runner
     steps:
       -
         name: Checkout
@@ -528,8 +528,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
-          - windows-latest
+          - ubuntu-26.04 # renovate: runner
+          - windows-2025 # renovate: runner
     steps:
       -
         name: Checkout
@@ -558,8 +558,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
-          - windows-latest
+          - ubuntu-26.04 # renovate: runner
+          - windows-2025 # renovate: runner
     steps:
       -
         name: Checkout
@@ -589,8 +589,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
-          - windows-latest
+          - ubuntu-26.04 # renovate: runner
+          - windows-2025 # renovate: runner
     steps:
       -
         name: Checkout
