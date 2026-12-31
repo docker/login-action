@@ -2154,6 +2154,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"agent-base@npm:9.0.1":
+  version: 9.0.1
+  resolution: "agent-base@npm:9.0.1"
+  checksum: 10/3152fe41a3885fd8c6ccd66437d49a9d1d0f1b74c8a411fdec018b24d7761ef002c73cfe43cf790da1e20d10e279e7d29547cc548cc947b66245717c2373bcca
+  languageName: node
+  linkType: hard
+
 "agent-base@npm:^7.0.2, agent-base@npm:^7.1.0":
   version: 7.1.0
   resolution: "agent-base@npm:7.1.0"
@@ -2791,8 +2798,8 @@ __metadata:
     eslint-plugin-prettier: "npm:5.5.7"
     generate-license-file: "npm:4.2.5"
     globals: "npm:17.15.0"
-    http-proxy-agent: "npm:9.1.0"
-    https-proxy-agent: "npm:9.1.0"
+    http-proxy-agent: "npm:9.1.1"
+    https-proxy-agent: "npm:9.1.2"
     js-yaml: "npm:5.6.0"
     prettier: "npm:3.10.3"
     typescript: "npm:6.0.3"
@@ -3454,14 +3461,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"http-proxy-agent@npm:9.1.0, http-proxy-agent@npm:^9.0.0":
-  version: 9.1.0
-  resolution: "http-proxy-agent@npm:9.1.0"
+"http-proxy-agent@npm:9.1.1":
+  version: 9.1.1
+  resolution: "http-proxy-agent@npm:9.1.1"
   dependencies:
-    agent-base: "npm:9.0.0"
+    agent-base: "npm:9.0.1"
     debug: "npm:^4.3.4"
-    proxy-agent-negotiate: "npm:1.1.0"
-  checksum: 10/d76441afe6849c3ea6f8143371062908fe4cb1037c5f6ad709f068e8086afd544e1980cc33b06513770878f423529db6f33ac0b5db4877214ec5a157e1e950c9
+    proxy-agent-negotiate: "npm:1.1.1"
+  checksum: 10/32bfd39e33209488f3f4f81922b96686a9550c351051e124dcb14c105addb8e6eb7502331a9429fa9c93d8f6ba52cced252c4b867c65a6d778942628d3e4a468
   languageName: node
   linkType: hard
 
@@ -3475,14 +3482,25 @@ __metadata:
   languageName: node
   linkType: hard
 
-"https-proxy-agent@npm:9.1.0, https-proxy-agent@npm:^9.0.0":
+"http-proxy-agent@npm:^9.0.0":
   version: 9.1.0
-  resolution: "https-proxy-agent@npm:9.1.0"
+  resolution: "http-proxy-agent@npm:9.1.0"
   dependencies:
     agent-base: "npm:9.0.0"
     debug: "npm:^4.3.4"
     proxy-agent-negotiate: "npm:1.1.0"
-  checksum: 10/45021d326c032bf8cd480acee488d5f701842cbef4756a33b81244a872304c918498ef6cf667d8348c11e9b065dd520ec1fd9138196147f608c5837500e7395b
+  checksum: 10/d76441afe6849c3ea6f8143371062908fe4cb1037c5f6ad709f068e8086afd544e1980cc33b06513770878f423529db6f33ac0b5db4877214ec5a157e1e950c9
+  languageName: node
+  linkType: hard
+
+"https-proxy-agent@npm:9.1.2":
+  version: 9.1.2
+  resolution: "https-proxy-agent@npm:9.1.2"
+  dependencies:
+    agent-base: "npm:9.0.1"
+    debug: "npm:^4.3.4"
+    proxy-agent-negotiate: "npm:1.1.1"
+  checksum: 10/7c4cd5999d221fc4214feea30d4b86f4f60994df856d9f99ccdb3b172774f473b214adcb0ecbc2c90e46e3c9f5cc64e96fd0db0de4935897638fd0a7e158815a
   languageName: node
   linkType: hard
 
@@ -3503,6 +3521,17 @@ __metadata:
     agent-base: "npm:^7.0.2"
     debug: "npm:4"
   checksum: 10/405fe582bba461bfe5c7e2f8d752b384036854488b828ae6df6a587c654299cbb2c50df38c4b6ab303502c3c5e029a793fbaac965d1e86ee0be03faceb554d63
+  languageName: node
+  linkType: hard
+
+"https-proxy-agent@npm:^9.0.0":
+  version: 9.1.0
+  resolution: "https-proxy-agent@npm:9.1.0"
+  dependencies:
+    agent-base: "npm:9.0.0"
+    debug: "npm:^4.3.4"
+    proxy-agent-negotiate: "npm:1.1.0"
+  checksum: 10/45021d326c032bf8cd480acee488d5f701842cbef4756a33b81244a872304c918498ef6cf667d8348c11e9b065dd520ec1fd9138196147f608c5837500e7395b
   languageName: node
   linkType: hard
 
@@ -4794,6 +4823,18 @@ __metadata:
     kerberos:
       optional: true
   checksum: 10/4554c42b8b872f37cf76c9044b7a5827bccf41ad77a1992b09bb89b84c779f5536bdd0d3312f247565e09fba8700e48a25f233e339705978242e3ca1d0dab149
+  languageName: node
+  linkType: hard
+
+"proxy-agent-negotiate@npm:1.1.1":
+  version: 1.1.1
+  resolution: "proxy-agent-negotiate@npm:1.1.1"
+  peerDependencies:
+    kerberos: ^2.0.0
+  peerDependenciesMeta:
+    kerberos:
+      optional: true
+  checksum: 10/657d9da719d5adf8b804b933026ba142f0e0a1f41fef4d9ee71f7c0592455a1020e39b94b1064bb9fcc20a636be4495f0e8c94decc8132e08bdf70ca2923a332
   languageName: node
   linkType: hard
 
